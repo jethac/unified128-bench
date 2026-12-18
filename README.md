@@ -5,7 +5,7 @@ Cross-vendor **128 GB Unified-Memory Scorecard & Open-Models-Ecosystem (OME) Har
 - **AMD Strix Halo (Ryzen AI MAX+ 395, 128 GB unified)**: PyTorch ROCm (`rocm-gfx1151`), Vulkan `WMMA` (`vulkan-wmma` via `jepa360-vk`), and XDNA2 NPU (`xdna2-aie2p` via `xdna2-vit-cookbook`)
 - **Local Dev Workstation (RTX 5060 Ti 16 GB, `sm_120`)**: CUDA + Vulkan WMMA parity & smoke verification
 
-Also includes the upstream **vLLM `sm_121` / `sm_121a` Blackwell capability audit & patch** in [`patches/vllm-sm121a-audit.md`](file:///B:/dev/ai/unified128-bench/patches/vllm-sm121a-audit.md) and [`patches/vllm-sm121a-audit.patch`](file:///B:/dev/ai/unified128-bench/patches/vllm-sm121a-audit.patch).
+Also includes the upstream **vLLM `sm_121` / `sm_121a` Blackwell capability audit & patch** in [`patches/vllm-sm121a-audit.md`](patches/vllm-sm121a-audit.md) and [`patches/vllm-sm121a-audit.patch`](patches/vllm-sm121a-audit.patch).
 
 ## Package Layout
 
@@ -44,3 +44,13 @@ Measured on `rtx-5060ti-16gb-dev` (Windows 11, CUDA 12.8 / PyTorch 2.11.0+cu128 
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## Ecosystem & Pretrained Weights
+
+- **[`jethac/jepa360-vk`](https://github.com/jethac/jepa360-vk)** — Standalone Apache-2.0 Rust + Vulkan `KHR_cooperative_matrix` (`WMMA 16×16×16`) runtime for `360-JEPA` ViTs & spherical ERP warping.
+- **Pretrained Weights ([`jethac/jepa360-vk` `v0.1.0`](https://github.com/jethac/jepa360-vk/releases/tag/v0.1.0))** — Real B300-distilled `360-jepa-c-distill-vits16`, `360-jepa-c-distill-vitb16`, MIT `360-jepa-c-mit-vjepa2-vitl16` SafeTensors, static-RoPE ONNX (opset 17), and GGUF v3 (`F16` & `Q8_0`).
+- **[`jethac/xdna2-vit-cookbook`](https://github.com/jethac/xdna2-vit-cookbook)** — AMD Strix Halo XDNA2 (`aie2p` / MLIR-AIE / IRON) engineering cookbook & single-context `bfp16ebs8` ViT reference pipeline.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
